@@ -57,6 +57,16 @@ class FlaskAppTestCase(unittest.TestCase):
             response = self.app.get(f'/{page}')
             self.assertEqual(response.status_code, 200)
 
+    def test_search_form_action(self):
+        """Both search URLs should build redirects from the application root."""
+        for prefix in ('', '/inspector'):
+            for page in ('/search', '/search/'):
+                with self.subTest(prefix=prefix, page=page):
+                    response = self.app.get(page, base_url='https://example.org' + prefix)
+                    self.assertEqual(response.status_code, 200)
+                    self.assertRegex(response.get_data(as_text=True),
+                                     rf'<form [^>]*action="{prefix}/"')
+
     def test_nonexistent_page(self):
         response = self.app.get('/nonexistent')
         self.assertEqual(response.status_code, 404)

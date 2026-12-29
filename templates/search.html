@@ -6,7 +6,7 @@
 
 <p>Enter RA,Dec,Radius or a comma-separated list of TARGETIDs</p>
 
-<form id="searchForm">
+<form id="searchForm" action="{{ url_for('hello_world') }}">
     <div class="form-group">
         <label for="radecradius">RA,Dec,Radius (deg,deg,arcsec)</label>
         <input type="text" id="radecradius" name="radecradius" placeholder="210,5,30">
@@ -35,6 +35,9 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    // Use the app root for both /search and /search/, including mounted apps.
+    const searchRoot = document.getElementById('searchForm').action;
+
     // Function to toggle custom input visibility
     function toggleCustomInput(selectId, inputId) {
         const selectElement = document.getElementById(selectId);
@@ -82,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Redirect to the constructed URL
-        window.location.href = url;
+        window.location.href = searchRoot + url;
     });
 
     // Handle Search Spectra button click
@@ -110,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Redirect to the constructed URL
-        window.location.href = url;
+        window.location.href = searchRoot + url;
     });
 
     // Handle Enter key press in the form
